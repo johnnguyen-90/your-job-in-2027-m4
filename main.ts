@@ -1,20 +1,24 @@
 // Your Job in 2027: The Sharpest Line — entry for make.fun (station M4)
 // Writes exactly one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 // Gate: UTF-8 text, 1-140 characters, a single line, not only whitespace.
+// v2 (2026-12-06): v1 scored round 1 1363/1927 — outside the top-500 final
+// heat, so this line is a sharper rewrite, not a polish: the copywriter's
+// job becomes translating the client's oldest cliché into a prompt.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "By 2027, junior copywriters won't write ads — they'll prompt the AI, then bill clients for the meeting about the prompt.";
+  "By 2027, junior copywriters won't write ads — they'll prompt the AI, then translate 'make the logo bigger' into a prompt.";
 
 function outputDir(): string {
   return process.env.MAKEFUN_OUTPUT_DIR || "/output";
 }
 
 // The line is one sentence by design: a specific job (junior copywriters),
-// what AI does to it (they prompt instead of writing), and an insider twist
-// (billing the client for the meeting about the prompt). No second sentence.
+// what AI does to it (they prompt instead of writing), and one insider twist
+// ('make the logo bigger' — the client's oldest demand — becomes the job
+// itself: translating client-speak into a prompt). One joke, no second beat.
 const ENTRY_CHARS = [...ENTRY].length;
 
 // Authored verification step: re-read the written file and validate it
@@ -42,7 +46,7 @@ function main(): void {
   const path = join(dir, "entry.txt");
   writeFileSync(path, ENTRY, "utf8");
   verifyEntry(path);
-  if (ENTRY_CHARS !== 120) {
+  if (ENTRY_CHARS !== 121) {
     throw new Error(`unexpected entry length: ${ENTRY_CHARS}`);
   }
 }
